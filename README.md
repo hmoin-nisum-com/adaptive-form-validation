@@ -104,9 +104,9 @@ The POC assumes a trusted local workstation and a single reviewer identity. Prod
 
 ## Documentation
 
-- [Human-friendly POC guide](docs/Intelligent%20Form%20Validation%20AI%20-%20POC%20Guide.md)
-- [Management presentation](output/pdf/Intelligent%20Form%20Validation%20AI%20-%20POC%20Presentation.pdf)
-- [Local development](docs/local-development.md)
+- [POC guide](docs/Intelligent%20Form%20Validation%20AI%20-%20POC%20Guide.md)
+- [Presentation](output/pdf/Intelligent%20Form%20Validation%20AI%20-%20POC%20Presentation.pdf)
+- [Setup Guide](docs/local-development.md)
 - [API reference](docs/api.md)
 - [AI safety](docs/ai-safety.md)
 - [Reusable validation hook](docs/reusable-hook.md)
