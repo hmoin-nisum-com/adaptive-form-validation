@@ -1,0 +1,1 @@
+{"name":"@ifv/shared-contracts","version":"1.0.0","type":"module","exports":"./src/index.js","dependencies":{"zod":"^3.25.76"}}

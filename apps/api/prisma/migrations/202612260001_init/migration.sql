@@ -1,0 +1,13 @@
+CREATE TABLE "Rule" ("id" TEXT NOT NULL PRIMARY KEY, "fieldType" TEXT NOT NULL, "name" TEXT NOT NULL, "activeVersion" INTEGER NOT NULL, "createdAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP, "updatedAt" DATETIME NOT NULL);
+CREATE UNIQUE INDEX "Rule_fieldType_key" ON "Rule"("fieldType");
+CREATE TABLE "RuleVersion" ("id" TEXT NOT NULL PRIMARY KEY, "ruleId" TEXT NOT NULL REFERENCES "Rule"("id") ON DELETE RESTRICT ON UPDATE CASCADE, "version" INTEGER NOT NULL, "definition" TEXT NOT NULL, "status" TEXT NOT NULL, "source" TEXT NOT NULL, "approvedBy" TEXT, "createdAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP);
+CREATE UNIQUE INDEX "RuleVersion_ruleId_version_key" ON "RuleVersion"("ruleId","version");
+CREATE TABLE "Pattern" ("id" TEXT NOT NULL PRIMARY KEY, "fingerprint" TEXT NOT NULL, "fieldType" TEXT NOT NULL, "metadata" TEXT NOT NULL, "count" INTEGER NOT NULL DEFAULT 1, "unusual" BOOLEAN NOT NULL, "createdAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP, "updatedAt" DATETIME NOT NULL);
+CREATE UNIQUE INDEX "Pattern_fingerprint_key" ON "Pattern"("fingerprint");
+CREATE INDEX "Pattern_fieldType_unusual_idx" ON "Pattern"("fieldType","unusual");
+CREATE TABLE "Metric" ("id" TEXT NOT NULL PRIMARY KEY, "attempts" INTEGER NOT NULL DEFAULT 0, "failures" INTEGER NOT NULL DEFAULT 0);
+CREATE TABLE "Recommendation" ("id" TEXT NOT NULL PRIMARY KEY, "patternId" TEXT NOT NULL REFERENCES "Pattern"("id") ON DELETE RESTRICT ON UPDATE CASCADE, "ruleId" TEXT NOT NULL, "baseVersion" INTEGER NOT NULL, "payload" TEXT NOT NULL, "checks" TEXT NOT NULL, "status" TEXT NOT NULL, "createdAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP, "updatedAt" DATETIME NOT NULL);
+CREATE INDEX "Recommendation_status_idx" ON "Recommendation"("status");
+CREATE TABLE "Review" ("id" TEXT NOT NULL PRIMARY KEY, "recommendationId" TEXT NOT NULL REFERENCES "Recommendation"("id") ON DELETE RESTRICT ON UPDATE CASCADE, "decision" TEXT NOT NULL, "actor" TEXT NOT NULL, "createdAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE "AuditEvent" ("id" TEXT NOT NULL PRIMARY KEY, "action" TEXT NOT NULL, "entityId" TEXT NOT NULL, "actor" TEXT NOT NULL, "detail" TEXT NOT NULL, "createdAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP);
+CREATE INDEX "AuditEvent_entityId_createdAt_idx" ON "AuditEvent"("entityId","createdAt");

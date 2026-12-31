@@ -1,0 +1,76 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "sqlite"
+  url = env("DATABASE_URL")
+}
+model Rule {
+  id String @id @default(cuid())
+  fieldType String @unique
+  name String
+  activeVersion Int
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  versions RuleVersion[]
+}
+model RuleVersion {
+  id String @id @default(cuid())
+  ruleId String
+  rule Rule @relation(fields: [ruleId], references: [id])
+  version Int
+  definition String
+  status String
+  source String
+  approvedBy String?
+  createdAt DateTime @default(now())
+  @@unique([ruleId, version])
+}
+model Pattern {
+  id String @id @default(cuid())
+  fingerprint String @unique
+  fieldType String
+  metadata String
+  count Int @default(1)
+  unusual Boolean
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  recommendations Recommendation[]
+  @@index([fieldType, unusual])
+}
+model Metric {
+  id String @id
+  attempts Int @default(0)
+  failures Int @default(0)
+}
+model Recommendation {
+  id String @id @default(cuid())
+  patternId String
+  pattern Pattern @relation(fields: [patternId], references: [id])
+  ruleId String
+  baseVersion Int
+  payload String
+  checks String
+  status String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  reviews Review[]
+  @@index([status])
+}
+model Review {
+  id String @id @default(cuid())
+  recommendationId String
+  recommendation Recommendation @relation(fields: [recommendationId], references: [id])
+  decision String
+  actor String
+  createdAt DateTime @default(now())
+}
+model AuditEvent {
+  id String @id @default(cuid())
+  action String
+  entityId String
+  actor String
+  detail String
+  createdAt DateTime @default(now())
+  @@index([entityId, createdAt])
+}

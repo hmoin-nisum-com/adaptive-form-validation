@@ -1,0 +1,27 @@
+{
+  "name": "intelligent-form-validation-ai",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -k \"npm run dev -w @ifv/api\" \"npm run dev -w @ifv/web\"",
+    "test": "vitest run",
+    "build": "npm run build -w @ifv/api && npm run build -w @ifv/web",
+    "lint": "eslint .",
+    "db:generate": "npm run db:generate -w @ifv/api",
+    "db:migrate": "npm run db:migrate -w @ifv/api",
+    "db:seed": "npm run db:seed -w @ifv/api",
+    "smoke": "node scripts/smoke.js"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "vitest": "^3.2.4",
+    "eslint": "^9.30.0",
+    "@eslint/js": "^9.30.0",
+    "globals": "^16.2.0"
+  }
+}
